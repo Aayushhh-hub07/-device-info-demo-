@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Device Info Demo (Educational)</title>
+    <meta name="viewport" content="width=device-width">
+</head>
+<body>
+    <h2>Device Information Demo</h2>
+    <p><strong>Consent Required:</strong> Click below to share your device info</p>
+    <button onclick="getDeviceInfo()">Share My Info</button>
+    <div id="info"></div>
+
+    <script>
+        function getDeviceInfo() {
+            const info = {
+                userAgent: navigator.userAgent,
+                language: navigator.language,
+                platform: navigator.platform,
+                screen: `${screen.width}x${screen.height}`,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+            };
+            
+            // Geolocation (requires user permission)
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    info.location = `${pos.coords.latitude}, ${pos.coords.longitude}`;
+                    displayInfo(info);
+                });
+            } else {
+                displayInfo(info);
+            }
+        }
+        
+        function displayInfo(info) {
+            document.getElementById('info').innerHTML = 
+                `<pre>${JSON.stringify(info, null, 2)}</pre>`;
+        }
+    </script>
+</body>
+</html>
